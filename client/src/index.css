@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* =========================================
+   MNEMO — Premium Design System (Tailwind v4)
+   Colors: Maroon (#6B1E2E) & Sandal (#C4956A)
+   ========================================= */
+
+@theme {
+  --color-maroon: #6B1E2E;
+  --color-maroon-light: #8B2E42;
+  --color-maroon-pale: #F5E8EA;
+  --color-maroon-mid: #D4A0A8;
+  --color-maroon-dark: #4A1020;
+
+  --color-sandal: #C4956A;
+  --color-sandal-light: #E8D5C0;
+  --color-sandal-pale: #FBF5EF;
+  --color-sandal-dark: #8B6340;
+
+  --color-cream: #FAF6F1;
+  --color-text-dark: #2C1810;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Custom Animations */
+  --animate-fade-slide-up: fadeSlideUp 0.3s ease-out;
+  --animate-pulse-once: pulseOnce 0.6s ease-in-out;
+  --animate-memory-save: memorySave 0.4s ease-out;
+
+  @keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseOnce {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; transform: scale(1.05); }
+  }
+  @keyframes memorySave {
+    0% { opacity: 0; transform: translateX(10px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* =========================================
+   Global Base Styles
+   ========================================= */
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    font-family: var(--font-body);
+    color: var(--color-text-dark);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  /* Branded Film Grain Texture (Reliable Data URI) */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    z-index: 1000;
+    mix-blend-mode: overlay;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-sandal-pale); }
+::-webkit-scrollbar-thumb { 
+  background: var(--color-maroon-mid); 
+  border-radius: 20px; 
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-maroon);
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-sandal-light);
+  border-radius: 10px;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
